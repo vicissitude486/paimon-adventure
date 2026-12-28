@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>派蒙历险记</title>
+<meta name="description" content="一个用 HTML / CSS / JavaScript 做的小游戏：点击放置障碍物，把派蒙围住！共 20 关，可切换地貌。">
+<meta name="theme-color" content="#5f927d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="派蒙历险记 · 双玩法冒险">
+<meta property="og:description" content="20关六边形策略挑战：放置障碍，预判路线，围住派蒙。">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="premium.css">
+<link rel="stylesheet" href="flight.css">
+<link rel="icon" href="assets/ui/paimon-favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/ui/paimon-favicon-64.png?v=2" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/ui/paimon-apple-touch-icon.png?v=2" sizes="180x180">
+</head>
+<body>
+<div class="boot-screen" id="bootScreen" role="status" aria-live="polite">
+  <div class="boot-card">
+    <img src="assets/ui/paimon-title.png" alt="">
+    <h2>派蒙历险记</h2>
+    <p>正在准备冒险地图……</p>
+    <div class="boot-track"><i id="bootBar"></i></div>
+  </div>
+</div>
+
+<section class="title-screen" id="titleScreen" aria-label="游戏主菜单">
+  <div class="title-atmosphere" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="title-rune rune-a" aria-hidden="true"></div>
+  <div class="title-rune rune-b" aria-hidden="true"></div>
+  <div class="title-copy">
+    <span class="title-kicker">A HEXAGON STRATEGY ADVENTURE</span>
+    <h1><small>提瓦特奇遇</small>派蒙历险记</h1>
+    <img class="title-mascot" src="assets/ui/paimon-title-original.jpg" alt="蓝发派蒙原图">
+    <p>陪派蒙在提瓦特冒险吧</p>
+    <div class="title-progress">
+      <div><span>围住派蒙进度</span><b id="titleCleared">0 / 20</b></div>
+      <div class="title-progress-bar"><i id="titleProgressBar"></i></div>
+      <div class="title-stars"><span>星辉收集</span><b id="titleStars">0 / 60 ✦</b></div>
+    </div>
+    <div class="title-actions">
+      <button class="title-primary" id="btnTitleContinue"><span>围住派蒙</span><small id="titleContinueSub">从第1关开始</small></button>
+      <button class="title-flight" id="btnTitleFlight"><span>派蒙的飞行日记</span><small>振翅穿越提瓦特 · 独立玩法</small></button>
+    </div>
+    <div class="title-shortcuts">
+      <button id="btnTitleMusic" aria-label="切换背景音乐"><svg><use href="#i-music"/></svg><span id="titleMusicText">音乐开启</span></button>
+      <button id="btnTitleHowto"><svg><use href="#i-compass"/></svg><span>玩法说明</span></button>
+    </div>
+  </div>
+  <footer class="title-footer"><span>20个关卡</span><i></i><span>6种主题场景</span><i></i><span>支持手机与电脑</span></footer>
+</section>
+
+<!-- ===== 派蒙的飞行日记：独立振翅玩法 ===== -->
+<section class="flight-screen" id="flightScreen" aria-label="派蒙的飞行日记" aria-hidden="true">
+  <canvas id="flightCanvas"></canvas>
+  <div class="flight-vignette" aria-hidden="true"></div>
+  <header class="flight-topbar">
+    <button class="flight-icon-btn" id="flightExit" type="button" aria-label="返回主菜单">‹</button>
+    <div class="flight-title"><small>PAIMON'S FLIGHT DIARY</small><b id="flightChapter">风起地</b></div>
+    <div class="flight-progress"><i id="flightProgress"></i></div>
+    <button class="flight-icon-btn" id="flightPause" type="button" aria-label="暂停">Ⅱ</button>
+  </header>
+  <div class="flight-hud" id="flightHud">
+    <div><small id="flightParticleName">风元素微粒</small><b><span id="flightOrbs">0</span> / 4</b></div>
+    <div><small>旅程分数</small><b id="flightTime">0</b></div>
+    <div><small>心情值</small><b id="flightLife">♥ ♥ ♥</b></div>
+    <div><small>连续收集</small><b id="flightCombo">× 0</b></div>
+  </div>
+  <div class="flight-ready" id="flightReady">
+    <div class="flight-ready-art"><span></span><img src="assets/flight/paimon-ready.png" alt="挥手等待出发的派蒙"></div>
+    <div class="flight-ready-copy">
+      <span class="flight-kicker">像素派蒙的提瓦特旅行</span>
+      <h2>派蒙的飞行日记</h2>
+      <p>选择一个地区，陪派蒙飞完整段旅程。抵达路线终点、找到旅行书册后才算完成关卡。</p>
+      <div class="flight-levels" id="flightLevelList" aria-label="飞行关卡选择"></div>
+      <div class="flight-rules"><span>每关收集对应的元素微粒，提高连击与旅程分数</span><span>收集4枚元素微粒获得一次护盾</span><span>正中穿过遗迹可获完美穿越，恢复微粒能补充心情</span></div>
+      <div class="flight-best">最佳记录 <b id="flightBest">尚未挑战</b></div>
+      <button id="flightStart" type="button"><span>开始旅程</span><small id="flightStartSub">第一关 · 蒙德</small></button>
+      <button class="flight-menu-return" id="flightMenuReturn" type="button"><span>返回主菜单</span><small>回到《派蒙历险记》开始界面</small></button>
+    </div>
+  </div>
+  <div class="flight-countdown" id="flightCountdown"></div>
+  <div class="flight-pause-panel" id="flightPausePanel">
+    <h2>冒险暂停</h2><p>风会在你回来时继续吹起。</p>
+    <button id="flightResume" type="button">继续飞行</button><button id="flightPauseExit" type="button">返回主菜单</button>
+  </div>
+  <div class="flight-result" id="flightResult">
+    <div class="flight-result-card flight-journal">
+      <header class="journal-title"><small>PAIMON'S FLIGHT DIARY</small><h2 id="flightResultTitle">派蒙的飞行日记</h2><i></i></header>
+      <div class="journal-regions" id="flightJournalRegions" aria-label="提瓦特旅行记录"></div>
+      <div class="journal-details">
+        <div class="flight-dialogue"><img src="assets/flight/paimon-ready.png" alt="派蒙"><p id="flightResultText"></p></div>
+        <div class="journal-score">
+          <div class="flight-result-stars" id="flightResultStars">☆ ☆ ☆</div>
+          <div class="flight-result-stats"><span>路线状态<b id="flightResultOrbs">未抵达</b></span><span>旅行时间<b id="flightResultTime">0.0 秒</b></span><span>旅程分数<b id="flightResultScore">0</b></span></div>
+        </div>
+      </div>
+      <div class="journal-finale" id="flightJournalFinale" aria-live="polite">
+        <div class="journal-finale-copy"><small>OUR JOURNEY CONTINUES</small><p>我们的冒险结束啦，下次旅程再见时希望我们都能成为更好的自己~</p></div>
+        <img src="assets/flight/paimon-finale.jpg" alt="派蒙">
+      </div>
+      <div class="flight-result-actions"><button id="flightRetry" type="button">再试一次</button><button id="flightNext" type="button">下一关</button><button id="flightResultExit" type="button">返回选关</button></div>
+    </div>
+  </div>
+  <div class="flight-tip" id="flightTip">点击、触摸或按空格键振翅</div>
+</section>
+
+<!-- ===== 图标库：用 <use href="#i-xxx"> 复用 ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/>
+    </symbol>
+    <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14"/><path d="M15 6v14"/>
+    </symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6h.09A1.7 1.7 0 0 0 10 3.05V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.09a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/>
+    </symbol>
+    <symbol id="i-terrain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2.5 19.5 8.8 8.2l4.3 7.1 2.6-4.2 5.8 8.4H2.5Z"/><circle cx="17.5" cy="6.2" r="2.4"/>
+    </symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 5v6h6"/><path d="M3.5 11a8.5 8.5 0 1 1 2 8"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="M12 2.4l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6L2.4 9.4l6.7-.9L12 2.4Z"
+            fill="currentColor" stroke="rgba(140,90,20,.55)" stroke-width="1.2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-step" viewBox="0 0 24 24">
+      <ellipse cx="11.5" cy="16" rx="4.6" ry="6" fill="#8fb45c" transform="rotate(-10 11.5 16)"/>
+      <ellipse cx="7.4" cy="8" rx="2.1" ry="2.4" fill="#8fb45c" transform="rotate(-14 7.4 8)"/>
+      <ellipse cx="11.2" cy="6.4" rx="2.1" ry="2.4" fill="#8fb45c" transform="rotate(-4 11.2 6.4)"/>
+      <ellipse cx="14.9" cy="7.4" rx="1.9" ry="2.2" fill="#8fb45c" transform="rotate(10 14.9 7.4)"/>
+      <ellipse cx="18" cy="10.4" rx="1.7" ry="2" fill="#8fb45c" transform="rotate(20 18 10.4)"/>
+    </symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13.8 13.8 8.5 15.5 10.2 10.2Z"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+    </symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 9v6h4l5 4V5L9 9H5Z"/><path d="M17 9a4 4 0 0 1 0 6"/>
+    </symbol>
+    <symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l10-2v13"/><path d="M9 8l10-2"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/>
+    </symbol>
+    <!-- 场景小装饰：花盆（花盆草地场景） -->
+    <symbol id="s-pot" viewBox="0 0 120 150">
+      <g fill="#6fae3c">
+        <ellipse cx="60" cy="62" rx="17" ry="30"/>
+        <ellipse cx="40" cy="70" rx="13" ry="24" transform="rotate(-28 40 70)"/>
+        <ellipse cx="80" cy="70" rx="13" ry="24" transform="rotate(28 80 70)"/>
+      </g>
+      <g fill="#8fc957">
+        <ellipse cx="60" cy="66" rx="9" ry="22"/>
+        <ellipse cx="47" cy="72" rx="7" ry="16" transform="rotate(-24 47 72)"/>
+      </g>
+      <circle cx="60" cy="34" r="11" fill="#f6a7b8"/><circle cx="60" cy="34" r="4.6" fill="#fbd66a"/>
+      <circle cx="42" cy="48" r="8" fill="#f9c0cd"/><circle cx="42" cy="48" r="3.4" fill="#fbd66a"/>
+      <circle cx="78" cy="48" r="8" fill="#f9c0cd"/><circle cx="78" cy="48" r="3.4" fill="#fbd66a"/>
+      <rect x="28" y="96" width="64" height="14" rx="7" fill="#d98b56"/>
+      <path d="M33 110 h54 l-7 34 a8 8 0 0 1 -8 7 h-24 a8 8 0 0 1 -8 -7 Z" fill="#c97845"/>
+      <path d="M40 112 h10 l3 36 h-8 Z" fill="rgba(255,255,255,.22)"/>
+    </symbol>
+    <!-- 场景小装饰：仙人掌（黄沙荒漠场景） -->
+    <symbol id="s-cactus" viewBox="0 0 120 160">
+      <g fill="#7fb24d" stroke="#4f7f2c" stroke-width="4" stroke-linejoin="round">
+        <path d="M50 150 V60 a10 10 0 0 1 20 0 V150 Z"/>
+        <path d="M50 112 H36 a8 8 0 0 1 -8 -8 V76 a7 7 0 0 1 14 0 V96 H50 Z"/>
+        <path d="M70 100 H84 a8 8 0 0 0 8 -8 V66 a7 7 0 0 0 -14 0 V84 H70 Z"/>
+      </g>
+      <path d="M60 66 V146" stroke="rgba(60,110,40,.35)" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="60" cy="54" r="7" fill="#f48ca0"/>
+      <circle cx="60" cy="54" r="2.6" fill="#fbd66a"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ===== 背景（按当前方块种类切换） ===== -->
+<div class="scene" id="scene">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="ambient-particles" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <div class="scenery" aria-hidden="true">
+    <!-- 花盆草地：花盆 -->
+    <div class="sc sc-lawn">
+      <svg class="pot pot1" viewBox="0 0 120 150"><use href="#s-pot"/></svg>
+      <svg class="pot pot2" viewBox="0 0 120 150"><use href="#s-pot"/></svg>
+    </div>
+    <!-- 黄沙荒漠：仙人掌 -->
+    <div class="sc sc-sand">
+      <svg class="cactus c1" viewBox="0 0 120 160"><use href="#s-cactus"/></svg>
+      <svg class="cactus c2" viewBox="0 0 120 160"><use href="#s-cactus"/></svg>
+    </div>
+    <!-- 冰湖雪原：雪岸 -->
+    <div class="sc sc-ice">
+      <i class="snowbank sb1"></i><i class="snowbank sb2"></i>
+    </div>
+    <!-- 幽深森林：树冠 -->
+    <div class="sc sc-star">
+      <i class="canopy cn1"></i><i class="canopy cn2"></i>
+    </div>
+    <!-- 庭院石台：绿篱 -->
+    <div class="sc sc-bed">
+      <i class="hedge hd1"></i><i class="hedge hd2"></i>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 左上角标题 ===== -->
+<header class="brand">
+  <span class="brand__mark"><img src="paimon-hide.png" alt=""></span>
+  <h1>派蒙历险记</h1>
+</header>
+
+<!-- ===== 左侧菜单 ===== -->
+<nav class="side-menu">
+  <button class="menu-btn" id="btnExit" title="退出游戏">
+    <svg><use href="#i-exit"/></svg><span>退出游戏</span>
+  </button>
+  <button class="menu-btn" id="btnLevels" title="选择关卡">
+    <svg><use href="#i-map"/></svg><span>选择关卡</span>
+  </button>
+  <button class="menu-btn" id="btnSettings" title="设置">
+    <svg><use href="#i-gear"/></svg><span>设置</span>
+  </button>
+  <button class="menu-btn" id="btnMusic" title="背景音乐">
+    <svg><use href="#i-music"/></svg><span>背景音乐</span>
+  </button>
+  <button class="menu-btn" id="btnTerrain" title="切换场景（方块种类）">
+    <svg><use href="#i-terrain"/></svg><span>切换场景</span>
+  </button>
+</nav>
+
+<!-- ===== 右上角关卡卡 ===== -->
+<aside class="level-card" id="levelCard">
+  <div class="level-card__title" id="levelCardToggle" role="button" tabindex="0" aria-expanded="false" title="展开或收起关卡目标">关卡·<span id="levelNo">1</span></div>
+  <div class="level-card__body">
+    <div class="steps">
+      <svg><use href="#i-step"/></svg>
+      <b id="stepCount">0</b><i id="stepUnit">块石头</i>
+    </div>
+    <ul class="goals">
+      <li id="goal1"><svg class="star-ico" style="color:#f2b52f"><use href="#i-star"/></svg>围住派蒙胜利</li>
+      <li id="goal2"><svg class="star-ico" style="color:#f2b52f"><use href="#i-star"/></svg><span id="goal2Text">≤ 11 块石头</span></li>
+      <li id="goal3"><svg class="star-ico" style="color:#f2b52f"><use href="#i-star"/></svg><span id="goal3Text">≤ 6 块石头</span></li>
+    </ul>
+  </div>
+</aside>
+
+<!-- ===== 棋盘 ===== -->
+<main class="stage">
+  <div class="board" id="board">
+    <svg id="boardSvg" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- 六种方块：顶面渐变（照参考视频调色） -->
+        <linearGradient id="g-honey" x1="0" y1="0" x2="0.35" y2="1">
+          <stop offset="0%" stop-color="#ffe479"/><stop offset="55%" stop-color="#fbd045"/><stop offset="100%" stop-color="#f0b12a"/>
+        </linearGradient>
+        <linearGradient id="g-bed" x1="0" y1="0" x2="0.3" y2="1">
+          <stop offset="0%" stop-color="#dcae76"/><stop offset="50%" stop-color="#bd8a52"/><stop offset="100%" stop-color="#956739"/>
+        </linearGradient>
+        <radialGradient id="g-bed-soil" cx="0.5" cy="0.4" r="0.68">
+          <stop offset="0%" stop-color="#6d5037"/><stop offset="62%" stop-color="#523925"/><stop offset="100%" stop-color="#3a2616"/>
+        </radialGradient>
+        <linearGradient id="g-lawn" x1="0" y1="0" x2="0.35" y2="1">
+          <stop offset="0%" stop-color="#bfe267"/><stop offset="55%" stop-color="#a8d14d"/><stop offset="100%" stop-color="#8fbc38"/>
+        </linearGradient>
+        <radialGradient id="g-stud" cx="0.36" cy="0.3" r="0.72">
+          <stop offset="0%" stop-color="#f0fabd"/><stop offset="50%" stop-color="#b9dd5e"/><stop offset="100%" stop-color="#7d9f2a"/>
+        </radialGradient>
+        <linearGradient id="g-star" x1="0" y1="0" x2="0.35" y2="1">
+          <stop offset="0%" stop-color="#abd565"/><stop offset="55%" stop-color="#93bf4d"/><stop offset="100%" stop-color="#78a538"/>
+        </linearGradient>
+        <linearGradient id="g-ice" x1="0" y1="0" x2="0.35" y2="1">
+          <stop offset="0%" stop-color="#f0f9ff"/><stop offset="52%" stop-color="#d4eafb"/><stop offset="100%" stop-color="#b2d5ef"/>
+        </linearGradient>
+        <linearGradient id="g-ice-in" x1="0" y1="0" x2="0.3" y2="1">
+          <stop offset="0%" stop-color="#e6f4ff" stop-opacity="0.92"/><stop offset="60%" stop-color="#b6daf5" stop-opacity="0.72"/><stop offset="100%" stop-color="#8ab9e0" stop-opacity="0.82"/>
+        </linearGradient>
+        <linearGradient id="g-sand" x1="0" y1="0" x2="0.35" y2="1">
+          <stop offset="0%" stop-color="#e8d4a9"/><stop offset="55%" stop-color="#d4bc8c"/><stop offset="100%" stop-color="#bda174"/>
+        </linearGradient>
+        <linearGradient id="g-sand-in" x1="0" y1="0" x2="0.3" y2="1">
+          <stop offset="0%" stop-color="#dbc697"/><stop offset="100%" stop-color="#c6ab7c"/>
+        </linearGradient>
+        <!-- 放下石头后的小石块 -->
+        <radialGradient id="g-rock" cx="0.36" cy="0.3" r="0.8">
+          <stop offset="0%" stop-color="#d6c5ac"/><stop offset="55%" stop-color="#9f8a70"/><stop offset="100%" stop-color="#6f5c47"/>
+        </radialGradient>
+        <!-- 冰块斜条纹 / 砂岩斜光只画在内面里（半径 28.5 的六边形） -->
+        <clipPath id="clipInner">
+          <polygon points="0,-28.5 24.68,-14.25 24.68,14.25 0,28.5 -24.68,14.25 -24.68,-14.25"/>
+        </clipPath>
+      </defs>
+      <g id="cellsLayer"></g>
+      <g id="paimonLayer"></g>
+    </svg>
+    <div class="paimon" id="paimon"></div>
+    <div class="bubble" id="bubble">嘿嘿，来抓我呀~</div>
+  </div>
+</main>
+
+<!-- ===== 左下按钮 ===== -->
+<div class="bottom-bar">
+  <button class="tool-btn" id="btnUndo">
+    <svg><use href="#i-undo"/></svg><span>撤销</span>
+  </button>
+  <button class="tool-btn hint-btn" id="btnHint" title="提示一步">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M8.2 14.5A7 7 0 1 1 15.8 14.5C14.7 15.3 14 16.3 14 18h-4c0-1.7-.7-2.7-1.8-3.5Z"/></svg><span>提示</span>
+  </button>
+</div>
+
+<!-- ===== 三星路线演示控制 ===== -->
+<div class="demo-controls" id="demoControls" aria-live="polite">
+  <div class="demo-status"><b>三星最佳走法</b><span id="demoProgress">准备演示</span></div>
+  <button type="button" id="demoPause">暂停</button>
+  <button type="button" id="demoSpeed">1×</button>
+  <button type="button" id="demoExit">退出演示</button>
+</div>
+
+<div class="tutorial" id="tutorial" aria-live="polite">
+  <div class="tutorial-card">
+    <span class="tutorial-step" id="tutorialStep">1 / 3</span>
+    <b id="tutorialTitle">放下障碍物</b>
+    <p id="tutorialText">点击闪光的地块放下障碍，派蒙随后会移动一步。</p>
+    <button class="btn primary" id="btnTutorialNext">下一步</button>
+    <button class="tutorial-skip" id="btnTutorialSkip">跳过教学</button>
+  </div>
+</div>
+
+<!-- ===== 顶部提示 ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== 胜利弹窗 ===== -->
+<div class="modal" id="modalWin">
+  <div class="panel">
+    <h2>挑战成功！</h2>
+    <p class="sub" id="winSub">派蒙被困住啦，这下跑不掉了~</p>
+    <div class="stars-row" id="winStars">
+      <svg style="color:#f7c948"><use href="#i-star"/></svg>
+      <svg style="color:#f7c948"><use href="#i-star"/></svg>
+      <svg style="color:#f7c948"><use href="#i-star"/></svg>
+    </div>
+    <div class="stat-line">
+      <span>关卡 <b id="winLevel">1</b></span>
+      <span>用掉石头 <b id="winSteps">0</b></span>
+      <span>最少石头 <b id="winBest">0</b></span>
+    </div>
+    <div class="panel-actions">
+      <button class="btn" id="btnReplay">再来一次</button>
+      <button class="btn" id="btnTrySelf" style="display:none">现在由我挑战</button>
+      <button class="btn primary" id="btnNext">下一关</button>
+    </div>
+    <div class="progress">
+      <span id="starTotal">0/60</span>
+      <div class="bar"><i id="starBar"></i></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 失败弹窗 ===== -->
+<div class="modal" id="modalLose">
+  <div class="panel">
+    <h2 class="fail">挑战失败</h2>
+    <p class="sub" id="loseReason">派蒙从边缘溜出去了……再试一次吧！</p>
+    <div class="stat-line">
+      <span>用掉石头 <b id="loseSteps">0</b></span>
+    </div>
+    <div class="panel-actions">
+      <button class="btn" id="btnBackLevels">选择关卡</button>
+      <button class="btn" id="btnUndoLose">撤回一步</button>
+      <button class="btn primary" id="btnRetry">再来一次</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 选关弹窗（20 关） ===== -->
+<div class="modal" id="modalLevels">
+  <div class="panel panel--levels">
+    <div class="levels-head">- 选择关卡 -</div>
+    <div class="journey-summary" aria-label="冒险进度">
+      <div><span>完成关卡</span><b id="summaryCleared">0 / 20</b></div>
+      <div><span>收集星星</span><b id="summaryStars">0 / 60</b></div>
+      <div class="journey-track"><i id="summaryBar"></i></div>
+    </div>
+    <div class="level-grid" id="levelGrid"></div>
+    <div class="level-preview" id="levelPreview"></div>
+    <div class="panel-actions">
+      <button class="btn primary btn-start" id="btnStartLevel">开始</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modalFinale">
+  <div class="panel panel--finale">
+    <span class="finale-crown">✦</span>
+    <h2>冒险完成！</h2>
+    <p class="sub">20张地图已经全部留下你的足迹</p>
+    <div class="finale-score"><b id="finaleStars">0</b><span>/ 60 颗星</span></div>
+    <p class="finale-comment" id="finaleComment">继续挑战三星，让这段冒险更加完美吧！</p>
+    <div class="panel-actions">
+      <button class="btn" id="btnFinaleLevels">查看关卡</button>
+      <button class="btn primary" id="btnFinaleReplay">重玩第20关</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 切换场景（方块种类） ===== -->
+<div class="modal" id="modalTerrain">
+  <div class="panel panel--kinds">
+    <h2>切换场景</h2>
+    <p class="sub">换一种方块和背景，关卡形状、规则不变 · 每关都能换</p>
+    <div class="terrain-grid" id="terrainGrid"></div>
+    <div class="panel-actions">
+      <button class="btn" id="btnTerrainReset">恢复本关默认</button>
+      <button class="btn primary" id="btnCloseTerrain">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 背景音乐（菜单栏独立入口） ===== -->
+<div class="modal" id="modalMusic">
+  <div class="panel panel--music">
+    <h2>背景音乐</h2>
+    <p class="sub">可开关、切歌，也可以按顺序自动播放</p>
+    <div class="music-player" id="musicPlayer">
+      <div class="music-head">
+        <div class="ico"><svg style="color:#739d45"><use href="#i-music"/></svg></div>
+        <div class="txt"><b>正在播放</b><small id="musicNow">等待首次点击后播放</small></div>
+        <span class="count" id="musicState">开</span>
+      </div>
+      <select id="musicSelect" aria-label="选择背景音乐">
+        <option value="auto">顺序播放（默认）</option>
+        <option value="0">绵远的诀别 · A Distant Farewell</option>
+        <option value="1">游步欣愉 · Gladsome Ramble</option>
+        <option value="2">皎洁的笑颜 · Moonlike Smile</option>
+      </select>
+      <div class="music-controls" aria-label="音乐播放控制">
+        <button type="button" id="musicPrev" title="上一首" aria-label="上一首">◀</button>
+        <button type="button" id="musicToggle" class="music-main" title="播放或暂停" aria-label="播放或暂停">播放</button>
+        <button type="button" id="musicNext" title="下一首" aria-label="下一首">▶</button>
+      </div>
+      <div class="volume-controls">
+        <label for="musicVolume"><span>音乐音量</span><output id="musicVolumeText">30%</output></label>
+        <input type="range" id="musicVolume" min="0" max="100" step="1" value="30">
+        <label for="sfxVolume"><span>音效音量</span><output id="sfxVolumeText">70%</output></label>
+        <input type="range" id="sfxVolume" min="0" max="100" step="1" value="70">
+      </div>
+    </div>
+    <div class="panel-actions"><button class="btn primary" id="btnCloseMusic">关闭</button></div>
+  </div>
+</div>
+
+<!-- ===== 设置弹窗 ===== -->
+<div class="modal" id="modalSettings">
+  <div class="panel">
+    <h2>设置</h2>
+    <p class="sub">简单一点，够用就好</p>
+    <div class="items">
+      <div class="setting-row" id="rowSound">
+        <div class="ico"><svg style="color:#c98a12"><use href="#i-sound"/></svg></div>
+        <div class="txt"><b>音效</b><small>放置石头、胜利失败的提示音</small></div>
+        <span class="count" id="soundState">开</span>
+      </div>
+      <div class="setting-row" id="rowHowto">
+        <div class="ico"><svg style="color:#6f8a4e"><use href="#i-compass"/></svg></div>
+        <div class="txt"><b>玩法说明</b><small>再看一遍规则和小技巧</small></div>
+        <span class="count">查看</span>
+      </div>
+      <div class="setting-row" id="rowReset">
+        <div class="ico"><svg style="color:#c67a3a"><use href="#i-undo"/></svg></div>
+        <div class="txt"><b>重置进度</b><small>清空所有关卡星数</small></div>
+        <span class="count">重置</span>
+      </div>
+    </div>
+    <div class="panel-actions">
+      <button class="btn" id="btnCloseSettings">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 玩法说明 ===== -->
+<div class="modal" id="modalHowto">
+  <div class="panel">
+    <h2>怎么玩</h2>
+    <p class="sub">围住派蒙，别让她跑到地图边缘</p>
+    <div class="howto">
+      <ol>
+        <li><b>点击空地</b>放下石头，派蒙一定会走一步。</li>
+        <li>她每一步都走到<b>离棋盘最外圈最近</b>的邻格：石头越多，她能选的路越窄。</li>
+        <li>她一旦踩上<b>最外圈</b>，就从棋盘边缘溜出去了 —— 你输。</li>
+        <li>每关的石头是<b>有限的</b>：全放完了她还能动，她也算跑掉 —— 同样是你输。右上角能看到已用/总数。</li>
+        <li>当她<b>周围六个方向全都被石头或棋盘边界堵死</b>、一步都走不了，才算被围住 —— 你赢。光是「摸不到最外圈」不算赢，她还会继续在里头绕。她会先转个圈，从「躲在叶子后」变成「被抓住了」的样子，稍等一下才结算。</li>
+        <li>用掉的石头越少，星级越高；一共 20 关，六种方块场景。</li>
+        <li>点左侧<b>切换场景</b>可以给每一关单独换方块种类：蜂巢黄砖、花坛土块、凸点草坪、星芒草块、冰块、砂岩块——只换样子和背景，不影响关卡、步数和星级。</li>
+      </ol>
+      <p style="margin:0 0 6px"><b>小技巧</b></p>
+      <ol start="8">
+        <li>先用石头<b>挡住她往最外圈跑的方向</b>，再贴着她收口，把六个方向一格格堵满；别追着她身后点。</li>
+        <li>几个方向一样近时，她按本关固定的<b>方向优先级</b>选路，同一局面永远走同一格，观察几局就能背下来。</li>
+        <li>别把她往角上赶，角就在最外圈，等于送她出门。</li>
+      </ol>
+    </div>
+    <div class="panel-actions">
+      <button class="btn primary" id="btnStartGame">开始游戏</button>
+    </div>
+  </div>
+</div>
+
+<script src="core.js"></script>
+<script src="levels.js"></script>
+<script src="game.js"></script>
+<script src="flight.js"></script>
+</body>
+</html>

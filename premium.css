@@ -1,0 +1,196 @@
+/* 最终视觉主题：最后加载，统一覆盖早期组件配色。 */
+:root{--p-navy:#314956;--p-navy-deep:#243946;--p-teal:#5f927d;--p-teal-2:#79aa92;--p-gold:#d6ae5d;--p-ivory:#fffdf6;--p-muted:#738087}
+
+.panel h2,.panel h2.fail{color:var(--p-navy);background:none;-webkit-background-clip:initial;background-clip:initial;-webkit-text-fill-color:currentColor;filter:none;font-weight:720;text-shadow:none}
+.panel h2.fail{color:#a45f52}.panel .sub{color:var(--p-muted)}
+.panel h2::after{background:linear-gradient(90deg,transparent,var(--p-gold),transparent)}
+.panel h2::before{background:linear-gradient(135deg,#f5dfa8,#b88d3d);box-shadow:0 0 0 2px rgba(255,253,245,.92),0 0 10px rgba(213,174,89,.32)}
+
+.btn.primary,.music-controls .music-main{
+  color:#fffdf2;border:1px solid rgba(242,216,154,.48);
+  background:linear-gradient(135deg,var(--p-teal-2),#4f7e6e);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 20px rgba(52,98,82,.25);
+  text-shadow:0 1px 2px rgba(24,50,43,.28)
+}
+.menu-btn,.tool-btn{position:relative;overflow:hidden;border:1px solid rgba(216,188,124,.55)!important;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(226,239,233,.94))!important;box-shadow:inset 0 1px 0 #fff,inset 0 -3px 0 rgba(71,111,94,.12),0 8px 18px rgba(24,45,47,.18)!important}
+.menu-btn::after,.tool-btn::after{content:"";position:absolute;left:13%;right:13%;top:5px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);pointer-events:none}.menu-btn svg,.tool-btn svg{filter:drop-shadow(0 2px 1px rgba(41,72,61,.14))}.menu-btn:hover,.tool-btn:hover{transform:translateY(-2px);border-color:rgba(218,176,87,.75)!important;box-shadow:inset 0 1px 0 #fff,inset 0 -3px 0 rgba(71,111,94,.1),0 12px 24px rgba(24,45,47,.22),0 0 0 2px rgba(235,207,146,.12)!important}.menu-btn:active,.tool-btn:active{transform:translateY(2px) scale(.985);box-shadow:inset 0 2px 5px rgba(35,58,51,.15),0 3px 8px rgba(24,45,47,.14)!important}
+.btn.primary:hover,.music-controls .music-main:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.36),0 12px 25px rgba(52,98,82,.3),0 0 16px rgba(223,194,126,.18)}
+.music-controls button{color:#537565;background:linear-gradient(145deg,#fff,#edf4f0);box-shadow:0 5px 13px rgba(34,54,59,.12);border:1px solid rgba(204,176,115,.3)}
+.music-head .count,.setting-row .count{color:#527b69;background:#e8f0eb}
+#musicSelect{color:#4d6267;background:rgba(255,255,255,.8);border-color:rgba(191,162,99,.35)}
+#musicSelect:focus{border-color:var(--p-gold);box-shadow:0 0 0 3px rgba(214,174,93,.14)}
+.volume-controls output{color:var(--p-teal)}.volume-controls input[type="range"]{accent-color:var(--p-teal)}
+
+.terrain-item.active{border-color:var(--p-gold);box-shadow:0 0 0 2px rgba(214,174,93,.18),0 10px 22px rgba(38,55,61,.13)}
+.terrain-item.active .name{color:#486f61}.terrain-item.active .scene-name{color:#788c80}
+.level-item.current{background:linear-gradient(145deg,#72a18d,#456f61)}
+.level-item.current::after{box-shadow:inset 0 0 0 2px rgba(255,255,255,.45),inset 0 -3px 0 rgba(23,62,49,.2)}
+.level-preview .difficulty.easy{background:#628e79}.level-preview .difficulty.normal{background:#527d98}.level-preview .difficulty.hard{background:#b9834f}.level-preview .difficulty.expert{background:#9e626d}
+
+/* 原神地区场景：官方/游戏资料图上覆盖雾化层，保证棋盘仍是视觉主体。 */
+html[data-kind="honey"] .scene{background:linear-gradient(180deg,rgba(239,247,247,.58),rgba(213,230,226,.70)),url("assets/genshin/backgrounds/liyue.webp") center 46%/cover no-repeat}
+html[data-kind="bed"] .scene{background:linear-gradient(165deg,rgba(214,233,220,.48),rgba(64,99,79,.62)),url("assets/genshin/backgrounds/liyue.webp") center 58%/cover no-repeat}
+html[data-kind="lawn"] .scene{background:linear-gradient(180deg,rgba(230,245,242,.50),rgba(178,215,193,.63)),url("assets/genshin/backgrounds/mondstadt.webp") center 60%/cover no-repeat}
+html[data-kind="star"] .scene{background:linear-gradient(170deg,rgba(111,157,126,.38),rgba(18,53,39,.68)),url("assets/genshin/backgrounds/avidya-forest.webp") center 54%/cover no-repeat}
+html[data-kind="ice"] .scene{background:linear-gradient(178deg,rgba(202,228,245,.42),rgba(68,111,149,.58)),url("assets/genshin/backgrounds/dragonspine.webp") center 54%/cover no-repeat}
+html[data-kind="sand"] .scene{background:linear-gradient(180deg,rgba(236,221,179,.38),rgba(137,101,57,.58)),url("assets/genshin/backgrounds/great-red-sand.webp") center 55%/cover no-repeat}
+html[data-kind] .scene::after{background:radial-gradient(ellipse 52% 48% at 50% 49%,rgba(245,250,247,.48) 0%,rgba(238,246,242,.20) 48%,rgba(25,45,48,.26) 100%)}
+
+.terrain-item .swatch{position:relative}
+.terrain-element{position:absolute;right:-7px;bottom:-5px;width:25px;height:25px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(27,45,48,.35));background:rgba(255,253,244,.9);border:1px solid rgba(218,184,111,.8);border-radius:50%;padding:3px;box-sizing:border-box}
+.terrain-item.active .terrain-element{box-shadow:0 0 0 2px rgba(255,255,255,.82),0 0 12px rgba(238,202,121,.58)}
+
+.progress .bar i{background:linear-gradient(90deg,#cfa64f,#f0cd75)}
+.goals li.done{color:#9a7424;background:linear-gradient(90deg,rgba(237,212,151,.38),rgba(244,235,207,.08))}
+.tutorial-card .btn.primary{background:linear-gradient(135deg,var(--p-teal-2),#4f7e6e)}
+.demo-controls button{color:#526f63;background:linear-gradient(145deg,#fff,#edf4f0);box-shadow:0 4px 11px rgba(34,54,59,.12)}
+
+@media(max-width:820px){.panel h2{font-size:23px}.brand{display:none}}
+
+/* 提交版：加载、总进度与最终完成反馈。 */
+.boot-screen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle at 50% 38%,#f8f2d9 0,#dcebe3 45%,#8eb5a4 100%);transition:opacity .45s ease,visibility .45s ease}
+.boot-screen.is-done{opacity:0;visibility:hidden}.boot-card{text-align:center;color:var(--p-navy);animation:bootFloat 1.8s ease-in-out infinite}.boot-card img{width:116px;height:116px;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(38,63,57,.2))}.boot-card h2{margin:4px 0 2px;font-size:30px;letter-spacing:.16em}.boot-card p{margin:0 0 18px;color:#668176;font-size:13px}.boot-track{width:230px;height:7px;overflow:hidden;border:1px solid rgba(80,126,106,.2);border-radius:99px;background:rgba(255,255,255,.55);box-shadow:inset 0 1px 3px rgba(36,70,57,.1)}.boot-track i{display:block;width:28%;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--p-gold),#f2d98c,var(--p-teal-2));transition:width .5s ease}@keyframes bootFloat{50%{transform:translateY(-7px)}}
+.journey-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:0 2px 13px;padding:11px 14px;border:1px solid rgba(205,176,113,.35);border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(234,243,238,.82));box-shadow:inset 0 1px 0 #fff}.journey-summary div:not(.journey-track){display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--p-muted);font-size:12px}.journey-summary b{color:var(--p-navy);font-size:13px}.journey-track{grid-column:1/-1;height:6px;overflow:hidden;border-radius:99px;background:rgba(75,111,96,.13)}.journey-track i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--p-teal),var(--p-gold));transition:width .55s cubic-bezier(.2,.8,.3,1)}
+.panel--finale{width:min(440px,calc(100vw - 28px));text-align:center;overflow:hidden}.panel--finale::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 13%,rgba(246,210,112,.28),transparent 36%);pointer-events:none}.finale-crown{position:relative;display:grid;place-items:center;width:62px;height:62px;margin:0 auto 7px;border:1px solid rgba(205,164,75,.5);border-radius:50%;color:#b98825;background:linear-gradient(145deg,#fff9df,#ead19a);font-size:32px;box-shadow:0 10px 25px rgba(118,85,25,.18);animation:finaleGlow 1.7s ease-in-out infinite}.finale-score{position:relative;display:flex;align-items:baseline;justify-content:center;gap:7px;margin:18px 0 8px;color:#8f6a24}.finale-score b{font-size:48px;line-height:1;color:var(--p-navy)}.finale-score span{font-weight:700}.finale-comment{position:relative;margin:0 auto 20px;max-width:320px;color:var(--p-muted);font-size:13px;line-height:1.7}@keyframes finaleGlow{50%{transform:translateY(-3px) rotate(6deg);box-shadow:0 13px 30px rgba(198,151,53,.32)}}
+@media(max-width:600px){.boot-card img{width:92px;height:92px}.boot-card h2{font-size:25px}.journey-summary{padding:9px 10px}.finale-score b{font-size:40px}}
+@media(prefers-reduced-motion:reduce){.boot-card,.finale-crown{animation:none}}
+
+/* 商业化标题主菜单：独立于关卡界面，进入冒险后淡出。 */
+.title-screen{position:fixed;inset:0;z-index:5000;overflow:hidden;display:grid;grid-template-columns:minmax(420px, .9fr) minmax(470px, 1.1fr);align-items:center;padding:clamp(34px,6vw,92px);color:#eef9f4;background:linear-gradient(90deg,rgba(9,33,34,.93) 0%,rgba(16,53,48,.76) 42%,rgba(20,52,48,.24) 68%,rgba(7,25,29,.33) 100%),linear-gradient(180deg,rgba(8,29,35,.08),rgba(6,25,25,.55)),url("assets/genshin/backgrounds/avidya-forest.webp") center 54%/cover no-repeat;opacity:0;visibility:hidden;transform:scale(1.015);transition:opacity .55s ease,visibility .55s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.title-screen.is-visible{opacity:1;visibility:visible;transform:scale(1)}.title-screen::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 77% 43%,rgba(218,255,213,.24),transparent 27%),linear-gradient(105deg,transparent 60%,rgba(215,245,221,.1));pointer-events:none}.title-screen::after{content:"";position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(transparent,rgba(4,20,22,.56));pointer-events:none}
+.title-copy{position:relative;z-index:3;max-width:560px;padding:34px 40px 36px;border:1px solid rgba(233,210,147,.28);border-radius:8px 32px 8px 32px;background:linear-gradient(135deg,rgba(10,40,40,.76),rgba(19,58,53,.52));box-shadow:0 34px 80px rgba(2,16,18,.34),inset 0 1px 0 rgba(255,255,255,.13);backdrop-filter:blur(15px) saturate(1.12);-webkit-backdrop-filter:blur(15px) saturate(1.12)}
+.title-copy::before,.title-copy::after{content:"✦";position:absolute;color:#e5c776;font-size:17px;text-shadow:0 0 12px rgba(234,205,126,.6)}.title-copy::before{left:-9px;top:-12px}.title-copy::after{right:-9px;bottom:-12px}
+.title-kicker{display:block;margin-bottom:12px;color:#d9c88f;font-size:10px;font-weight:700;letter-spacing:.28em}.title-copy h1{margin:0;color:#fffef5;font:800 clamp(46px,5.2vw,76px)/.92 "STKaiti","KaiTi",serif;letter-spacing:.08em;text-shadow:0 4px 22px rgba(0,20,20,.45)}.title-copy h1 small{display:block;margin-bottom:9px;color:#cce7d9;font:600 16px/1.2 system-ui,sans-serif;letter-spacing:.42em}.title-copy>p{max-width:470px;margin:19px 0 22px;color:rgba(238,249,244,.76);font-size:14px;line-height:1.8;letter-spacing:.05em}
+.title-progress{margin:0 0 23px;padding:13px 15px;border:1px solid rgba(227,205,146,.2);border-radius:12px;background:rgba(5,28,28,.24)}.title-progress>div{display:flex;justify-content:space-between;gap:16px;font-size:11px;color:rgba(235,247,241,.66)}.title-progress b{color:#f5e5ad;font-size:12px}.title-progress-bar{height:5px!important;margin:9px 0 8px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}.title-progress-bar i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#7bc4a1,#ebce77);box-shadow:0 0 12px rgba(221,198,117,.4);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.title-actions{display:grid;gap:10px}.title-actions button{position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;min-height:62px;padding:10px 18px;border-radius:9px 22px 9px 22px;text-align:left;cursor:pointer;transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}.title-actions button span{font-size:17px;font-weight:750;letter-spacing:.12em}.title-actions button small{opacity:.7;font-size:10.5px;letter-spacing:.05em}.title-primary{color:#173f37;border:1px solid #f4e8b8;background:linear-gradient(110deg,#f8eac0,#d9c277 58%,#b99743);box-shadow:0 8px 0 rgba(104,76,25,.52),0 15px 28px rgba(4,22,21,.3),inset 0 1px 0 #fff}.title-secondary{color:#eaf7f1;border:1px solid rgba(206,229,213,.4);background:linear-gradient(115deg,rgba(77,130,109,.88),rgba(35,88,76,.88));box-shadow:0 7px 0 rgba(6,37,34,.62),0 14px 25px rgba(2,18,18,.26),inset 0 1px 0 rgba(255,255,255,.22)}.title-actions button:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 10px 0 rgba(68,57,29,.46),0 19px 34px rgba(3,20,20,.35)}.title-actions button:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(56,46,23,.55),0 7px 12px rgba(3,20,20,.25)}
+.title-shortcuts{display:flex;gap:9px;margin-top:16px}.title-shortcuts button{display:flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid rgba(221,238,226,.23);border-radius:999px;color:rgba(239,249,244,.75);background:rgba(4,27,27,.3);font:600 11px/1 system-ui,sans-serif;cursor:pointer;transition:.2s}.title-shortcuts button:hover{color:#fff4c9;border-color:rgba(237,211,143,.5);background:rgba(36,77,66,.52)}.title-shortcuts svg{width:16px;height:16px}
+.title-hero{position:relative;z-index:2;justify-self:center;width:min(38vw,520px);height:min(74vh,650px);display:grid;place-items:center;filter:drop-shadow(0 30px 26px rgba(0,22,23,.38))}.title-hero img{position:relative;z-index:2;width:min(31vw,410px);height:min(62vh,520px);object-fit:contain;animation:titleHeroFloat 3.2s ease-in-out infinite}.title-halo{position:absolute;width:min(32vw,430px);aspect-ratio:1;border:1px solid rgba(238,216,151,.42);border-radius:50%;background:radial-gradient(circle,rgba(201,241,210,.16),transparent 58%);box-shadow:0 0 0 19px rgba(222,239,210,.035),0 0 0 43px rgba(222,239,210,.025);animation:titleHalo 14s linear infinite}.title-halo::before,.title-halo::after{content:"✦   ✧   ✦   ✧";position:absolute;inset:45% -12%;color:rgba(238,217,157,.65);font-size:18px;letter-spacing:6.5em;white-space:nowrap}.title-halo::after{transform:rotate(90deg)}
+.title-rune{position:absolute;z-index:1;width:210px;height:210px;border:1px solid rgba(224,207,148,.12);border-radius:50%;box-shadow:inset 0 0 36px rgba(170,220,193,.06)}.title-rune::after{content:"✦";position:absolute;left:50%;top:-9px;color:rgba(234,215,155,.42)}.rune-a{right:3%;top:2%;animation:titleHalo 24s linear infinite}.rune-b{left:38%;bottom:-100px;animation:titleHalo 18s linear infinite reverse}.title-atmosphere{position:absolute;inset:0;pointer-events:none}.title-atmosphere i{position:absolute;width:5px;height:5px;border-radius:50%;background:#f4d988;box-shadow:0 0 13px #e9d491;animation:titleSpark 5s ease-in-out infinite}.title-atmosphere i:nth-child(1){left:9%;top:18%}.title-atmosphere i:nth-child(2){left:31%;top:12%;animation-delay:-2s}.title-atmosphere i:nth-child(3){left:55%;top:25%;animation-delay:-3.6s}.title-atmosphere i:nth-child(4){left:85%;top:14%;animation-delay:-1.2s}.title-atmosphere i:nth-child(5){left:72%;top:77%;animation-delay:-4.2s}.title-atmosphere i:nth-child(6){left:21%;top:83%;animation-delay:-2.8s}.title-footer{position:absolute;z-index:4;left:50%;bottom:20px;display:flex;align-items:center;gap:13px;transform:translateX(-50%);color:rgba(229,242,236,.52);font-size:10px;letter-spacing:.14em;white-space:nowrap}.title-footer i{width:3px;height:3px;border-radius:50%;background:#d9c47d}
+@keyframes titleHeroFloat{50%{transform:translateY(-12px) rotate(1.5deg)}}@keyframes titleHalo{to{transform:rotate(360deg)}}@keyframes titleSpark{0%,100%{opacity:.15;transform:translateY(18px) scale(.7)}50%{opacity:1;transform:translateY(-18px) scale(1.25)}}
+body.title-open .scene,body.title-open .brand,body.title-open .side-menu,body.title-open .level-card,body.title-open .stage,body.title-open .bottom-bar,body.title-open .demo-controls{visibility:hidden}
+@media(max-width:900px){.title-screen{grid-template-columns:1fr;padding:72px 22px 54px;background-position:64% center}.title-copy{justify-self:center;width:min(100%,540px);padding:28px 26px}.title-hero{position:absolute;right:-12%;top:2%;width:55vw;height:43vh;opacity:.42}.title-hero img{width:45vw;height:42vh}.title-halo{width:42vw}.title-copy h1{font-size:clamp(42px,12vw,64px)}.title-footer{bottom:12px}}
+@media(max-width:520px){.title-screen{padding:48px 14px 42px}.title-copy{padding:23px 18px 25px;border-radius:7px 24px}.title-kicker{font-size:8px;letter-spacing:.18em}.title-copy h1 small{font-size:12px}.title-copy>p{font-size:12px;margin:14px 0 16px}.title-actions button{min-height:56px;padding:9px 14px}.title-actions button span{font-size:15px}.title-actions button small{font-size:9px}.title-shortcuts{margin-top:13px}.title-footer{font-size:8px;gap:7px}.title-hero{right:-20%;opacity:.28}}
+@media(prefers-reduced-motion:reduce){.title-hero img,.title-halo,.title-rune,.title-atmosphere i{animation:none}}
+
+/* 新标题图为完整横幅，不再抠人物，也不再叠加白色光晕。 */
+.title-screen{grid-template-columns:minmax(470px,610px) 1fr;justify-items:start;background:linear-gradient(90deg,rgba(5,15,47,.84) 0%,rgba(7,20,58,.62) 32%,rgba(8,21,65,.12) 59%,rgba(7,15,44,.12) 100%),linear-gradient(180deg,rgba(3,11,37,.12),rgba(5,14,39,.5)),url("assets/ui/title-adventure.jpg") center center/cover no-repeat}
+.title-screen::before{background:radial-gradient(circle at 47% 22%,rgba(106,186,255,.18),transparent 26%),linear-gradient(90deg,rgba(8,18,57,.2),transparent 64%)}
+.title-screen::after{height:34%;background:linear-gradient(transparent,rgba(3,10,34,.68))}
+.title-copy{box-sizing:border-box;justify-self:start;width:min(100%,570px);max-width:570px;border-color:rgba(192,216,255,.3);background:linear-gradient(135deg,rgba(7,18,57,.82),rgba(17,38,88,.55));box-shadow:0 34px 80px rgba(1,7,30,.4),inset 0 1px 0 rgba(255,255,255,.15);backdrop-filter:blur(12px) saturate(1.08);-webkit-backdrop-filter:blur(12px) saturate(1.08)}
+.title-kicker,.title-copy h1 small{color:#bddcff}.title-progress{background:rgba(5,16,54,.34)}
+.title-hero,.title-rune{display:none!important}
+@media(max-width:900px){.title-screen{grid-template-columns:1fr;justify-items:center;padding:62px 22px 52px;background-position:62% center}.title-copy{justify-self:center;margin-top:auto;background:linear-gradient(135deg,rgba(7,18,57,.88),rgba(17,38,88,.68))}}
+@media(max-width:520px){.title-screen{display:block;overflow-y:auto;padding:165px 14px 48px;background-position:57% center}.title-copy{width:100%;margin:0;padding:22px 18px 24px}.title-copy h1{font-size:clamp(39px,12vw,54px)}.title-actions button small{max-width:48%;text-align:right;white-space:normal}.title-footer{position:relative;left:auto;bottom:auto;justify-content:center;margin-top:22px;transform:none}}
+
+.boot-screen{background:linear-gradient(180deg,rgba(5,15,51,.18),rgba(4,12,39,.7)),url("assets/ui/title-adventure.jpg") center/cover no-repeat}.boot-card{padding:25px 34px;border:1px solid rgba(200,220,255,.28);border-radius:8px 26px;color:#f7fbff;background:rgba(7,18,57,.58);box-shadow:0 24px 60px rgba(2,7,28,.32);backdrop-filter:blur(10px)}.boot-card img{display:none}.boot-card p{color:#c6d9f4}.boot-track{background:rgba(255,255,255,.18)}
+
+/* 居中半透明主菜单：标题右侧使用用户指定的蓝发派蒙。 */
+.title-screen{display:grid;grid-template-columns:1fr;place-items:center;padding:clamp(22px,4vw,58px)}
+.title-copy{justify-self:center;width:min(92vw,940px);max-width:940px;padding:clamp(25px,3vw,42px) clamp(28px,4vw,58px) 34px;border-color:rgba(205,224,255,.36);background:linear-gradient(135deg,rgba(6,17,55,.5),rgba(21,46,99,.3));box-shadow:0 30px 75px rgba(1,7,31,.26),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(7px) saturate(1.04);-webkit-backdrop-filter:blur(7px) saturate(1.04)}
+.title-copy>.title-kicker,.title-copy>h1,.title-copy>p{position:relative;z-index:2;max-width:62%}
+.title-copy>p{min-height:26px}
+.title-mascot{position:absolute;z-index:1;right:4.5%;top:18px;width:min(27vw,275px);height:250px;object-fit:contain;object-position:center;filter:drop-shadow(0 15px 20px rgba(5,18,58,.28));pointer-events:none}
+.title-progress,.title-actions,.title-shortcuts{position:relative;z-index:3}
+.title-progress{background:rgba(5,16,54,.22)}
+.title-actions button{background-color:rgba(255,255,255,.08)}
+.title-footer{z-index:5}
+@media(max-width:900px){.title-screen{display:grid;padding:30px 18px 45px}.title-copy{justify-self:center;margin:0;width:min(94vw,720px);padding:30px 28px;background:linear-gradient(135deg,rgba(6,17,55,.66),rgba(21,46,99,.47))}.title-mascot{right:2%;top:24px;width:220px;height:215px}.title-copy>.title-kicker,.title-copy>h1,.title-copy>p{max-width:67%}}
+@media(max-width:600px){.title-screen{display:block;overflow-x:hidden;overflow-y:auto;padding:100px 12px 38px}.title-copy{width:calc(100vw - 24px)!important;max-width:calc(100vw - 24px)!important;margin:0!important;padding:24px 17px 23px;overflow:hidden;background:linear-gradient(135deg,rgba(6,17,55,.54),rgba(21,46,99,.34))}.title-copy>.title-kicker,.title-copy>h1,.title-copy>p{max-width:72%}.title-copy h1{font-size:clamp(37px,11vw,52px)}.title-mascot{right:-2px;top:24px;width:34%;height:160px;opacity:.92}.title-copy>p{font-size:11px;min-height:36px}.title-actions button{box-sizing:border-box;max-width:100%}.title-actions button small{max-width:43%;text-align:right;white-space:normal;overflow:hidden}.title-footer{position:relative;left:auto;bottom:auto;justify-content:center;margin-top:20px;transform:none}}
+
+/* 主菜单精简版：保留第三张照片的完整白底原图，让背景更清楚。 */
+.title-copy{
+  width:min(86vw,760px);
+  max-width:760px;
+  padding:24px 30px 25px;
+  border-color:rgba(205,224,255,.25);
+  background:linear-gradient(135deg,rgba(6,17,55,.32),rgba(21,46,99,.16));
+  box-shadow:0 22px 54px rgba(1,7,31,.18),inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter:blur(3px) saturate(1.02);
+  -webkit-backdrop-filter:blur(3px) saturate(1.02);
+}
+.title-copy>.title-kicker,.title-copy>h1,.title-copy>p{max-width:61%}
+.title-copy h1{font-size:clamp(40px,4.7vw,62px)}
+.title-copy>p{margin:13px 0 15px;font-size:12px;line-height:1.55}
+.title-mascot{
+  right:4%;
+  top:18px;
+  width:185px;
+  height:202px;
+  object-fit:contain;
+  object-position:center;
+  border-radius:12px;
+  opacity:.94;
+  filter:drop-shadow(0 10px 14px rgba(5,18,58,.2));
+}
+.title-progress{margin-bottom:15px;padding:9px 12px;background:rgba(5,16,54,.12)}
+.title-actions{gap:7px}
+.title-actions button{min-height:53px;padding:8px 15px}
+.title-actions button span{font-size:15px}
+.title-shortcuts{margin-top:11px}
+@media(max-width:900px){
+  .title-copy{width:min(88vw,700px);padding:23px 26px;background:linear-gradient(135deg,rgba(6,17,55,.38),rgba(21,46,99,.2))}
+  .title-mascot{right:3%;top:20px;width:175px;height:190px}
+}
+@media(max-width:600px){
+  .title-screen{padding:82px 12px 34px}
+  .title-copy{width:calc(100vw - 32px)!important;max-width:430px!important;margin:0 auto!important;padding:20px 15px 20px;background:linear-gradient(135deg,rgba(6,17,55,.35),rgba(21,46,99,.18));backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+  .title-copy>.title-kicker,.title-copy>h1,.title-copy>p{max-width:65%}
+  .title-copy h1{font-size:clamp(33px,10vw,45px)}
+  .title-mascot{right:12px;top:20px;width:29%;height:145px;border-radius:9px;opacity:.92}
+  .title-copy>p{font-size:10.5px;min-height:30px}
+  .title-progress{margin-bottom:12px;padding:8px 10px}
+  .title-actions button{min-height:49px;padding:7px 12px}
+  .title-actions button span{font-size:14px}
+}
+
+/* 选关面板底部操作区：网格独立滚动，开始按钮始终留在可点击区域。 */
+#modalLevels{z-index:6500;padding:max(12px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom))}
+#modalLevels .panel--levels{
+  display:flex;
+  flex-direction:column;
+  width:min(92vw,760px);
+  max-height:calc(100dvh - 32px);
+  overflow:hidden;
+  padding-bottom:14px;
+}
+#modalLevels .levels-head,#modalLevels .journey-summary,#modalLevels .level-preview,#modalLevels .panel-actions{flex:0 0 auto}
+#modalLevels .level-grid{
+  flex:1 1 auto;
+  min-height:150px;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+  margin-bottom:8px;
+  padding:4px 8px 10px 2px;
+}
+#modalLevels .level-preview{margin:8px 4px 9px}
+#modalLevels .panel-actions{
+  position:relative;
+  z-index:20;
+  margin:0 -4px;
+  padding:5px 4px max(4px,env(safe-area-inset-bottom));
+  pointer-events:auto;
+  background:linear-gradient(180deg,rgba(239,232,212,0),#efe8d4 28%);
+}
+#modalLevels #btnStartLevel{
+  position:relative;
+  z-index:21;
+  min-width:180px;
+  min-height:48px;
+  touch-action:manipulation;
+  pointer-events:auto;
+}
+@media(max-height:700px){
+  #modalLevels .panel--levels{max-height:calc(100dvh - 20px)}
+  #modalLevels .levels-head{height:40px;line-height:40px;margin-bottom:8px}
+  #modalLevels .journey-summary{margin-bottom:6px;padding:7px 10px}
+  #modalLevels .level-grid{min-height:120px}
+  #modalLevels .level-preview{min-height:40px;margin:5px 4px 6px;padding:6px 9px}
+}
+@media(max-width:600px){
+  #modalLevels{padding-left:7px;padding-right:7px}
+  #modalLevels .panel--levels{width:min(96vw,520px);max-height:calc(100dvh - 20px)}
+  #modalLevels .level-grid{grid-template-columns:repeat(5,1fr);gap:6px 7px;min-height:180px}
+  #modalLevels #btnStartLevel{width:min(82%,280px);min-height:50px}
+}
